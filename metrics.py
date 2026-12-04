@@ -11,8 +11,10 @@ uproszczone / oznaczone jako TODO - patrz komentarze ponizej.
 """
 
 import hashlib
+import math
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 
@@ -41,6 +43,27 @@ def displays_correctly(image_path: str) -> bool:
 def size_delta_bytes(original_image_path: str, stego_image_path: str) -> int:
     """Punkt III.b - zmiana rozmiaru pliku PNG/JPG po ukryciu EXE."""
     return Path(stego_image_path).stat().st_size - Path(original_image_path).stat().st_size
+
+
+def psnr_db(original_image_path: str, stego_image_path: str) -> float | None:
+    """
+    Jakosc wizualna (PSNR w dB) miedzy oryginalem a stego-obrazem.
+    Dla metod niezmieniajacych pikseli (append/metadata) MSE=0 -> inf.
+    Dla metod pikselowych (LSB / sieci neuronowe): im wyzszy PSNR, tym
+    mniejsze roznice dla oka (>40 dB zazwyczaj nieodroznialne).
+    """
+    try:
+        with Image.open(original_image_path) as orig_img, Image.open(stego_image_path) as stego_img:
+            orig = np.array(orig_img.convert("RGB"), dtype=np.float64)
+            stego = np.array(stego_img.convert("RGB"), dtype=np.float64)
+        if orig.shape != stego.shape:
+            return None
+        mse = float(np.mean((orig - stego) ** 2))
+        if mse == 0.0:
+            return float("inf")
+        return round(10.0 * math.log10((255.0 ** 2) / mse), 2)
+    except Exception:
+        return None
 
 
 def integrity_matches(original_exe_path: str, extracted_exe_path: str) -> bool:
@@ -125,10 +148,11 @@ def evaluate(
     stego_image_path: str,
     extracted_exe_path: str,
 ) -> dict:
-    """Zbiera wszystkie kryteria a-f w jeden wiersz wynikow."""
+    """Zbiera wszystkie kryteria a-f (plus PSNR) w jeden wiersz wynikow."""
     return {
         "displays_correctly": displays_correctly(stego_image_path),
         "size_delta_bytes": size_delta_bytes(original_image_path, stego_image_path),
+        "psnr_db": psnr_db(original_image_path, stego_image_path),
         "sha256_match": integrity_matches(exe_path, extracted_exe_path),
         "runs_correctly": runs_correctly(extracted_exe_path),
         "detectability_notes": detectability_notes(stego_image_path),

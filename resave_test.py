@@ -36,11 +36,13 @@ OUT_CSV = Path("results/resave_results.csv")
 METHOD_MODULES = {
     "append": "methods.append_method",
     "metadata": "methods.metadata_method",
+    "lsb": "methods.lsb_method",
 }
 
 # Nazwy plikow w results/stego/ maja postac:
 #   {image_name}_{method}_{exe_name}{suffix}
-NAME_PATTERN = re.compile(r"^(?P<image>.+)_(?P<method>append|metadata)_(?P<exe>.+)$")
+_METHODS_REGEX = "|".join(re.escape(m) for m in METHOD_MODULES)
+NAME_PATTERN = re.compile(rf"^(?P<image>.+)_(?P<method>{_METHODS_REGEX})_(?P<exe>.+)$")
 
 
 def parse_stego_filename(path: Path) -> dict:

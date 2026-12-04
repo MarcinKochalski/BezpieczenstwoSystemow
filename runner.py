@@ -29,6 +29,7 @@ RESULTS_CSV = Path("results/results.csv")
 METHOD_MODULES = {
     "append": "methods.append_method",
     "metadata": "methods.metadata_method",
+    "lsb": "methods.lsb_method",
 }
 
 FIELDNAMES = [
@@ -38,6 +39,7 @@ FIELDNAMES = [
     "exe_name",
     "displays_correctly",
     "size_delta_bytes",
+    "psnr_db",
     "sha256_match",
     "runs_correctly",
     "detectability_notes",
@@ -67,16 +69,23 @@ def run_for_method(method_name: str) -> list[dict]:
         for exe_path in discover_exe_samples():
             fmt = image_path.suffix.lstrip(".")
             stego_path = STEGO_DIR / f"{image_path.stem}_{method_name}_{exe_path.stem}{image_path.suffix}"
-            extracted_path = EXTRACTED_DIR / f"{image_path.stem}_{method_name}_{exe_path.stem}.exe"
+            extracted_path = EXTRACTED_DIR / f"{image_path.stem}_{fmt}_{method_name}_{exe_path.stem}.exe"
+
+            if extracted_path.exists():
+                extracted_path.unlink()
 
             try:
                 module.hide(str(image_path), str(exe_path), str(stego_path))
-                module.extract(str(stego_path), str(extracted_path))
+                try:
+                    module.extract(str(stego_path), str(extracted_path))
+                except ValueError as e:
+                    print(f"  [extract failed] {stego_path.name}: {e}")
                 result = metrics.evaluate(str(image_path), str(exe_path), str(stego_path), str(extracted_path))
             except NotImplementedError as e:
                 result = {
                     "displays_correctly": None,
                     "size_delta_bytes": None,
+                    "psnr_db": None,
                     "sha256_match": None,
                     "runs_correctly": None,
                     "detectability_notes": f"SKIPPED: {e}",
@@ -97,6 +106,7 @@ def run_for_method(method_name: str) -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--method", nargs="+", choices=METHOD_MODULES.keys(), required=True)
+    parser.add_argument("--overwrite", action="store_true", help="Nadpisz results/results.csv zamiast dopisywac")
     args = parser.parse_args()
 
     all_rows = []
@@ -105,8 +115,9 @@ def main() -> None:
         all_rows.extend(run_for_method(method_name))
 
     RESULTS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    write_header = not RESULTS_CSV.exists()
-    with open(RESULTS_CSV, "a", newline="", encoding="utf-8") as f:
+    mode = "w" if args.overwrite else "a"
+    write_header = args.overwrite or not RESULTS_CSV.exists()
+    with open(RESULTS_CSV, mode, newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
         if write_header:
             writer.writeheader()
