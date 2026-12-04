@@ -1,0 +1,32 @@
+# Python / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Datasets
+datasets/
+data/datasets/
+checkpoints/
+runs/
+logs/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+results/
+
+# Jupyter / IDE / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
