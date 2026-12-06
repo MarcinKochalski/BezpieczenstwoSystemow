@@ -30,6 +30,8 @@ METHOD_MODULES = {
     "append": "methods.append_method",
     "metadata": "methods.metadata_method",
     "lsb": "methods.lsb_method",
+    "steganogan": "methods.steganogan_method",
+    "steganogan_jpeg": "methods.steganogan_jpeg_method",
 }
 
 FIELDNAMES = [
