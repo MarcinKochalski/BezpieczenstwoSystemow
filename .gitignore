@@ -22,7 +22,11 @@ logs/
 *.tar.gz
 *.tgz
 
-results/
+results/stego/
+results/resaved/
+results/extracted/
+results/resave_extracted/
+
 
 # Jupyter / IDE / OS
 .ipynb_checkpoints/

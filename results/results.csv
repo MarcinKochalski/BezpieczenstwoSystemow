@@ -18,8 +18,14 @@ flat_graphic,jpg,lsb,test_program,True,161,49.06,False,,Brak wykrytych anomalii 
 high_res,jpg,lsb,test_program,True,148064,29.76,False,,Brak wykrytych anomalii strukturalnych.
 photo_like,jpg,lsb,test_program,True,-3882,43.48,False,,Brak wykrytych anomalii strukturalnych.
 flat_graphic,png,steganogan,test_program,True,464326,43.93,True,,Brak wykrytych anomalii strukturalnych.
-high_res,png,steganogan,test_program,True,9301754,39.43,True,,Brak wykrytych anomalii strukturalnych.
+high_res,png,steganogan,test_program,True,9307086,39.43,True,,Brak wykrytych anomalii strukturalnych.
 photo_like,png,steganogan,test_program,True,-30667,29.15,True,,Brak wykrytych anomalii strukturalnych.
 flat_graphic,jpg,steganogan,test_program,True,985,45.13,False,,Brak wykrytych anomalii strukturalnych.
-high_res,jpg,steganogan,test_program,True,529558,29.24,False,,Brak wykrytych anomalii strukturalnych.
+high_res,jpg,steganogan,test_program,True,529280,29.24,False,,Brak wykrytych anomalii strukturalnych.
 photo_like,jpg,steganogan,test_program,True,-6733,40.07,False,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,png,steganogan_jpeg,test_program,True,924192,31.45,True,,Brak wykrytych anomalii strukturalnych.
+high_res,png,steganogan_jpeg,test_program,True,14674300,31.51,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,png,steganogan_jpeg,test_program,True,-12402,28.61,False,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,jpg,steganogan_jpeg,test_program,True,98058,30.06,False,,Brak wykrytych anomalii strukturalnych.
+high_res,jpg,steganogan_jpeg,test_program,True,1478463,27.12,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,jpg,steganogan_jpeg,test_program,True,-17995,27.27,False,,Brak wykrytych anomalii strukturalnych.
