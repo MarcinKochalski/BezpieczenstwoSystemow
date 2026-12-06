@@ -1,13 +1,31 @@
-image_name,format,method,exe_name,displays_correctly,size_delta_bytes,sha256_match,runs_correctly,detectability_notes
-flat_graphic,png,append,test_program,True,39440,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-high_res,png,append,test_program,True,39440,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-photo_like,png,append,test_program,True,39440,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-flat_graphic,jpg,append,test_program,True,39440,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-high_res,jpg,append,test_program,True,39440,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-photo_like,jpg,append,test_program,True,39440,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
-flat_graphic,png,metadata,test_program,True,52592,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
-high_res,png,metadata,test_program,True,52592,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
-photo_like,png,metadata,test_program,True,52592,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
-flat_graphic,jpg,metadata,test_program,True,39444,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
-high_res,jpg,metadata,test_program,True,39444,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
-photo_like,jpg,metadata,test_program,True,39444,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
+image_name,format,method,exe_name,displays_correctly,size_delta_bytes,psnr_db,sha256_match,runs_correctly,detectability_notes
+flat_graphic,png,append,test_program,True,39440,inf,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+high_res,png,append,test_program,True,39440,inf,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+photo_like,png,append,test_program,True,39440,inf,True,,"39440 B danych PO chunku IEND - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+flat_graphic,jpg,append,test_program,True,39440,inf,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+high_res,jpg,append,test_program,True,39440,inf,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+photo_like,jpg,append,test_program,True,39440,inf,True,,"39440 B danych PO markerze EOI - niestandardowe, silna sygnatura metody 'append'. Znaleziono sygnature 'MZ' (naglowek PE) w tych danych - to prawie na pewno ukryty EXE."
+flat_graphic,png,metadata,test_program,True,52592,inf,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
+high_res,png,metadata,test_program,True,52592,inf,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
+photo_like,png,metadata,test_program,True,52592,inf,True,,"Nietypowe chunki/klucze tekstowe: [""tEXt (keyword='p22_payload')""] - sygnatura metody 'metadata'."
+flat_graphic,jpg,metadata,test_program,True,39444,inf,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
+high_res,jpg,metadata,test_program,True,39444,inf,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
+photo_like,jpg,metadata,test_program,True,39444,inf,True,,"Segment COM wystepuje natychmiast po SOI, przed APP0/JFIF - nietypowa kolejnosc, sygnatura metody 'metadata'."
+flat_graphic,png,lsb,test_program,True,54204,58.28,True,,Brak wykrytych anomalii strukturalnych.
+high_res,png,lsb,test_program,True,54773,70.62,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,png,lsb,test_program,True,-294,57.63,True,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,jpg,lsb,test_program,True,161,49.06,False,,Brak wykrytych anomalii strukturalnych.
+high_res,jpg,lsb,test_program,True,148064,29.76,False,,Brak wykrytych anomalii strukturalnych.
+photo_like,jpg,lsb,test_program,True,-3882,43.48,False,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,png,steganogan,test_program,True,464326,43.93,True,,Brak wykrytych anomalii strukturalnych.
+high_res,png,steganogan,test_program,True,9307086,39.43,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,png,steganogan,test_program,True,-30667,29.15,True,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,jpg,steganogan,test_program,True,985,45.13,False,,Brak wykrytych anomalii strukturalnych.
+high_res,jpg,steganogan,test_program,True,529280,29.24,False,,Brak wykrytych anomalii strukturalnych.
+photo_like,jpg,steganogan,test_program,True,-6733,40.07,False,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,png,steganogan_jpeg,test_program,True,924192,31.45,True,,Brak wykrytych anomalii strukturalnych.
+high_res,png,steganogan_jpeg,test_program,True,14674300,31.51,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,png,steganogan_jpeg,test_program,True,-12402,28.61,False,,Brak wykrytych anomalii strukturalnych.
+flat_graphic,jpg,steganogan_jpeg,test_program,True,98058,30.06,False,,Brak wykrytych anomalii strukturalnych.
+high_res,jpg,steganogan_jpeg,test_program,True,1478463,27.12,True,,Brak wykrytych anomalii strukturalnych.
+photo_like,jpg,steganogan_jpeg,test_program,True,-17995,27.27,False,,Brak wykrytych anomalii strukturalnych.
